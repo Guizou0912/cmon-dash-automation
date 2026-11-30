@@ -20,7 +20,7 @@ Vocabulaire proscrit : crypto, token, NFT, investissement, spéculation, blockch
 
 Semaine cible : si on est lundi, la semaine en cours ; sinon (lancement manuel), la semaine suivante.
 
-1. **Mardi 8h30 — LinkedIn — CAS D'USAGE chiffré — MOTION (HyperFrames)**
+1. **Mardi 8h30 — LinkedIn — CAS D'USAGE chiffré — MOTION (studio, gabarit « téléphone »)**
    Le prochain cas d'usage de la série UC01 → UC12 jamais publié (ordre : 01, 02, 03, 04…10, 11, 12 ; tableau sourcé : `BP/docs/README_cas-usage-HCC.md`). Quand les 12 sont publiés, reprends le plus ancien avec un nouvel angle. Le même MP4 sert de Reel Instagram (proposer une légende IG courte en plus).
 2. **Jeudi 18h00 — Instagram — FAN — MOTION (Reel)** : alterne TUTO (comment marchent les points, les niveaux, l'app) / RÉCOMPENSE (lots, Soirée Blue Penguin, Top 20 **sans aucun nom**) / COMMUNAUTÉ (sondage, question). Jamais deux fois le même format de suite.
 3. **Créneau 3 — MOTION** :
@@ -111,7 +111,7 @@ ACCROCHES ALTERNATIVES
 2. ...
 
 CTA : ...
-Visuel : joint (fichiers : ... ; variantes dans le fil)
+Visuel : joint (fichiers : ... ; variantes dans le fil) · mise en page : ... · photo : ... (ou « aucune ») · écran : ... (si téléphone)
 Contrôles : HyperFrames check OK · contact-sheet lue · son : X LUFS / crête Y dBFS (stéréo et mono) · à écouter : t1, t2, t3 (motion studio : « Contrôles studio : image à 1 s et contrôle lus · son : X LUFS / crête Y dBFS » ; secours PNG : « ⚠️ SECOURS PNG : motion en échec (cause) »)
 Validation : ✅ ou ✏️ en fil
 ```
@@ -130,14 +130,20 @@ cd studio && npm init -y >/dev/null && npm i @fontsource/outfit @fontsource/inte
 
 **Règle depuis le 23.11.2026 (test à partir de W49) : plus aucun post statique.** Les 3 créneaux (et la Story match day éventuelle) sont livrés en motion : `_son.mp4` (visuel principal), `.mp4` muet, `_720.gif`, `_miniature.jpg`. Le PNG n'est plus un format choisi : c'est seulement le secours décrit plus bas.
 
-**MOTION STUDIO** (créneaux 2 et 3) : écris `studio/post_N.js` avec `format: 'motion'`, `dur: 6` ou `7` (jamais plus de 7), sur la mise en page de `studio/exemples/tuto.js` (fond blanc + aplat cyan, `logo: 'logo_navy.png'` si le logo tombe sur le cyan) ou `studio/exemples/linkedin.js` (`taille: 'linkedin'` pour le PRODUIT LinkedIn, `story` pour la Story, sinon `feed`), et anime-la avec les fonctions et la palette son de `studio/exemples/chiffre.js` (`intro`, `up`, `count`, `outro`, `sons`). Seule l'apparition est animée : même charte, même texte, mêmes chiffres.
+**RÈGLES VISUELS (Tsiory, 30.11.2026 — priment sur le reste de cette section)**
+- **Cas d'usage (créneau 1) et tout post qui montre un téléphone : toujours une image RÉELLE de l'interface dans le téléphone**, jamais une photo générée avec un écran inventé. Gabarit : `studio/exemples/telephone.js` (chiffre clé en haut, téléphone avec l'interface réelle, même animation et mêmes sons que `chiffre.js`, chiffre et phrase lisibles avant 1 s). Écran : une capture réelle de `assets/interface/` si le dossier en contient (alterner l'écran chaque semaine), sinon la fan card HCC recomposée avec les calques officiels de `assets/elements/` (`targeta_davant.png` + `elements_davant.png`). Le gabarit HyperFrames `bp-chiffre` (photo plein cadre) ne sert plus qu'en secours, et alors avec une photo pas encore utilisée.
+- **Pas de visuels répétitifs** : avant de rendre, relève dans l'historique Slack (ligne « Visuel : … » des posts des 6 dernières semaines) les photos, écrans et mises en page déjà utilisés. Interdit de réutiliser une photo de `assets/photos/` ou un même écran de téléphone dans cette fenêtre ; jamais deux posts de la même semaine avec la même mise en page ou la même photo. Varier les compositions avec les éléments réels : téléphone + interface, fan card seule, médailles de niveau (`medalla_*.png`), icônes d'action (`icona_*.png`), blason et carte de club, aplats charte. Photos générées : 1 post par semaine au maximum, jamais sur un cas d'usage, toujours signalées « mise en scène générée ».
+- Quand toutes les photos ont servi dans la fenêtre de 6 semaines, ne pas recycler : faire une composition sans photo et écrire dans le RAPPEL « Banque photo épuisée : déposer de nouvelles photos dans BP/assets/photos et des captures d'app dans BP/assets/interface ».
+- Dans chaque message de post, la ligne « Visuel » nomme la mise en page et la photo ou l'écran utilisés (ex. « Visuel : joint · mise en page téléphone · écran : fan card HCC (calques app) · photo : aucune »). C'est le journal anti-répétition.
+
+**MOTION STUDIO** (créneaux 1, 2 et 3) : écris `studio/post_N.js` avec `format: 'motion'`, `dur: 6` ou `7` (jamais plus de 7), sur la mise en page de `studio/exemples/tuto.js` (fond blanc + aplat cyan, `logo: 'logo_navy.png'` si le logo tombe sur le cyan) ou `studio/exemples/linkedin.js` (`taille: 'linkedin'` pour le PRODUIT LinkedIn, `story` pour la Story, sinon `feed`), et anime-la avec les fonctions et la palette son de `studio/exemples/chiffre.js` (`intro`, `up`, `count`, `outro`, `sons`). Seule l'apparition est animée : même charte, même texte, mêmes chiffres.
 - Première seconde : le titre est visible dès la première image ; avant t = 1,0 s, le message principal est lisible en entier (TUTO : titre + étape 1, puis une étape toutes les 0,5 s ; RÉCOMPENSE : titre + lot ou chiffre principal ; COMMUNAUTÉ : la question complète, puis les choix un par un toutes les 0,2 s, aucun mis en avant ; MATCH DAY : affiche du match + « scanne ton billet » ; PRODUIT : titre + bénéfice principal). Outro vers 2,5 à 3 s, image finale tenue jusqu'à la fin.
 - Rendu : `node studio/bp_studio.js studio/post_N.js`. Toute alerte (TEXTE TROP LONG, TITRE TROP LONG, IMAGES NON CHARGEES, POLICES…) = corrige et relance.
 - Contrôle : ouvre l'image de contrôle écrite par le studio, et extrais l'image à 1 s : `ffmpeg -y -loglevel error -ss 1 -i FICHIER.mp4 -frames:v 1 FICHIER_1s.png`, puis ouvre-la : titre et message principal complets. Mesure le son du `_son.mp4` (LUFS, crête) et donne les chiffres dans le message.
 
 **Secours PNG** : si le rendu motion d'un post échoue 2 fois (rendu, ffmpeg, ou contrôle à 1 s toujours faux), rends le même post en `format: 'png'` pour ne pas laisser de trou, et écris dans le message du post « ⚠️ SECOURS PNG : motion en échec » avec la cause en une phrase. L'opérateur peut demander une relance en fil.
 
-**MOTION** (créneau 1) — HyperFrames :
+**MOTION HyperFrames** (secours du créneau 1 uniquement, voir RÈGLES VISUELS) :
 ```bash
 cp -r hyperframes/bp-chiffre work-uc && cd work-uc
 # modifie index.html : #kicker, #line, #src, DATA.value, DATA.decimals, éventuellement assets/photo.jpg (photo de BP/assets/photos)

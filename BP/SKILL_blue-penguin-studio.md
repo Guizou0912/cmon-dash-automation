@@ -23,7 +23,8 @@ Ne jamais écrire de fichier Blue Penguin dans `Claude\GriddyPicks\`, et inverse
 
 | Contenu | Outil | Livrables |
 |---|---|---|
-| Cas d'usage chiffré de la semaine (Reel + vidéo LinkedIn), stories match day | **HyperFrames** | `_son.mp4`, `.mp4` muet, `_720.gif`, `_miniature.jpg` |
+| Cas d'usage chiffré de la semaine (Reel + vidéo LinkedIn) — depuis le 30.11.2026 | `bp_studio.js`, gabarit `exemples/telephone.js` : **interface réelle de l'app dans le téléphone** (captures de `assets/interface/`, sinon fan card recomposée avec les calques `assets/elements/`), jamais de photo générée ; HyperFrames en secours seulement | `_son.mp4`, `.mp4` muet, `_720.gif`, `_miniature.jpg` |
+| Stories match day | **HyperFrames** | `_son.mp4`, `.mp4` muet, `_720.gif`, `_miniature.jpg` |
 | Tuto, récompense, communauté, match day, produit LinkedIn (depuis le 23.11.2026 : plus aucun post statique) | `bp_studio.js` (format `motion`, 6-7 s, message lisible avant 1 s) | `_son.mp4`, `.mp4` muet, `_720.gif`, `_miniature.jpg` (PNG en secours seulement, signalé « ⚠️ SECOURS PNG ») |
 
 ## Motion avec HyperFrames : la boucle de travail
